@@ -997,7 +997,11 @@ footer span {
 }
 
 
-/* SECCIÓN DEL VIDEO FINAL */
+
+/* =========================================
+   13. VIDEO FINAL - YOUTUBE
+========================================= */
+
 .final-video {
     width: 100%;
     padding: 100px 20px;
@@ -1023,7 +1027,7 @@ footer span {
 
 .video-intro h2 {
     color: #f2e8e4;
-    font-family: Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: clamp(30px, 5vw, 48px);
     font-weight: normal;
     margin: 20px 0;
@@ -1042,13 +1046,14 @@ footer span {
     background: rgba(101, 27, 53, 0.35);
     border: 1px solid #651b35;
     box-shadow: 0 0 35px rgba(101, 27, 53, 0.25);
+    aspect-ratio: 16 / 9;
 }
 
-.video-container video {
+.video-container iframe {
     display: block;
     width: 100%;
-    height: auto;
-    max-height: 600px;
+    height: 100%;
+    border: 0;
     background: #000;
 }
 
@@ -1056,8 +1061,23 @@ footer span {
     max-width: 650px;
     margin: 40px auto 0;
     color: #f2e8e4;
-    font-family: Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 20px;
     font-style: italic;
     line-height: 1.8;
+}
+
+@media (max-width: 760px) {
+    .final-video {
+        padding: 75px 6vw;
+    }
+
+    .video-container {
+        padding: 5px;
+    }
+
+    .video-dedication {
+        margin-top: 30px;
+        font-size: 19px;
+    }
 }
