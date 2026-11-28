@@ -1,0 +1,1063 @@
+
+/* =========================================
+   1. CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #10090d;
+    --wine: #651b35;
+    --wine2: #8d2948;
+    --cream: #f2e8e4;
+    --muted: #b9a7ad;
+    --line: rgba(242, 232, 228, 0.15);
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-width: 320px;
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 300;
+    overflow-x: clip;
+}
+
+img {
+    max-width: 100%;
+}
+
+.grain {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+.ambient {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.ambient-one {
+    background: #8b1f43;
+    top: 100px;
+    left: -230px;
+}
+
+.ambient-two {
+    background: #4d132b;
+    top: 950px;
+    right: -260px;
+}
+
+
+/* =========================================
+   2. BARRA SUPERIOR
+========================================= */
+
+.topbar {
+    height: 76px;
+    padding: 0 7vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+}
+
+.monogram {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 2px;
+    flex-shrink: 0;
+}
+
+.monogram span {
+    color: #b64a68;
+    font-size: 16px;
+}
+
+.top-note,
+.hero-bottom,
+.section-kicker,
+.eyebrow,
+.small-label,
+.memory-tag,
+.letter-top,
+footer {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 500;
+}
+
+.top-note {
+    color: var(--muted);
+    text-align: right;
+}
+
+
+/* =========================================
+   3. SECCIONES GENERALES
+========================================= */
+
+.section {
+    width: 100%;
+    padding: 120px 9vw;
+    position: relative;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+}
+
+h1 em,
+h2 em {
+    color: #bd6a82;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   4. PORTADA PRINCIPAL
+========================================= */
+
+.hero {
+    width: 100%;
+    min-height: 780px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 140px 7vw 100px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(107, 25, 54, 0.28),
+            transparent 55%
+        );
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero > * {
+    max-width: 100%;
+}
+
+.eyebrow {
+    color: #d59aaa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+}
+
+.eyebrow span {
+    width: 28px;
+    height: 1px;
+    background: #9c5269;
+    flex-shrink: 0;
+}
+
+.pretitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    color: #d6c2c8;
+    margin: 48px 0 10px;
+    text-align: center;
+}
+
+.hero h1 {
+    width: 100%;
+    max-width: 1150px;
+
+    font-size: clamp(48px, 7.5vw, 112px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+
+    margin: 8px auto 24px;
+    text-align: center;
+
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.hero-copy {
+    width: 100%;
+    max-width: 470px;
+    line-height: 1.9;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.primary-btn,
+.outline-btn,
+.seal-btn {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 9px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.primary-btn {
+    display: inline-block;
+    margin-top: 34px;
+
+    border: 1px solid #9a4b64;
+    background: linear-gradient(110deg, #6d1c39, #3c1225);
+    color: white;
+
+    padding: 17px 25px;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px #6d1c3944;
+}
+
+.primary-btn span {
+    margin-left: 18px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    color: #8e7d83;
+    font-size: 8px;
+    text-align: center;
+}
+
+.hero-bottom .line {
+    height: 1px;
+    width: 65px;
+    background: #694052;
+}
+
+
+/* =========================================
+   5. SECCIÓN DE LA CANCIÓN
+========================================= */
+
+.song-section {
+    background: #160c12;
+}
+
+.section-kicker {
+    color: #bd7188;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+}
+
+.song-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 9vw;
+    align-items: center;
+
+    max-width: 1050px;
+    width: 100%;
+    margin: 70px auto 0;
+}
+
+.record-wrap {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.record {
+    width: min(340px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle at center,
+        #17151a 0 3px,
+        #27232a 4px 5px,
+        #111014 6px 8px
+    );
+
+    box-shadow: 0 25px 65px #0009;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+    animation: spin 18s linear infinite;
+}
+
+.record:after {
+    content: "";
+    position: absolute;
+    width: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #a43c5b,
+        #4b142b 68%,
+        #180b12 70%
+    );
+}
+
+.record-label {
+    z-index: 1;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    color: #f1dce2;
+}
+
+.record-label small {
+    color: #f3b1c4;
+}
+
+.record-shadow {
+    position: absolute;
+    width: 78%;
+    height: 18px;
+    background: #0009;
+    filter: blur(18px);
+    bottom: -25px;
+    border-radius: 50%;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.small-label {
+    color: #b9798d;
+}
+
+.song-info h2,
+.center-heading h2,
+.letter h2,
+.ending h2 {
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 0.98;
+    margin: 15px 0;
+}
+
+.artist {
+    font-size: 11px;
+    color: #d2aab6;
+    letter-spacing: 1px;
+}
+
+.song-note {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 24px 0;
+}
+
+.player-frame {
+    max-width: 460px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.player-frame iframe {
+    max-width: 100%;
+}
+
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.outline-btn {
+    padding: 13px 17px;
+    border: 1px solid #744054;
+    color: #f0dfe5;
+}
+
+.outline-btn:hover {
+    background: #4b172d;
+}
+
+.text-link,
+.back-link {
+    color: #c98da0;
+    font-size: 10px;
+    text-decoration: none;
+    border-bottom: 1px solid #754156;
+    padding-bottom: 4px;
+}
+
+
+/* =========================================
+   6. SECCIÓN DE RECUERDOS
+========================================= */
+
+.memories {
+    width: 100%;
+    background: linear-gradient(180deg, #10090d, #180c13);
+}
+
+.center-heading {
+    text-align: center;
+    margin: 65px auto 75px;
+    max-width: 800px;
+}
+
+.center-heading h2 {
+    margin-top: 20px;
+}
+
+.timeline {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+
+    position: relative;
+}
+
+.memory {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.memory-date {
+    flex-shrink: 0;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 39px;
+    color: #d18ba0;
+    line-height: 0.8;
+    padding-top: 12px;
+}
+
+.memory-date span {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    color: #a77a89;
+}
+
+.memory-card {
+    flex: 1;
+    min-width: 0;
+
+    border: 1px solid var(--line);
+    background: #1b1017;
+    padding: 25px 20px;
+}
+
+.memory-tag {
+    color: #b76c83;
+    font-size: 8px;
+}
+
+.memory-card h3 {
+    font-size: 29px;
+    line-height: 1;
+    margin: 15px 0 10px;
+    overflow-wrap: break-word;
+}
+
+.memory-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted);
+    min-height: 60px;
+}
+
+
+
+/* FOTOGRAFÍA CINEMATOGRÁFICA */
+.memory-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin-top: 20px;
+
+    filter:
+        sepia(22%)
+        saturate(125%)
+        contrast(112%)
+        brightness(90%)
+        hue-rotate(340deg);
+
+    border: 2px solid #651b35;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.55),
+        0 0 15px rgba(101, 27, 53, 0.30);
+}
+
+
+
+.photo-two {
+    background: linear-gradient(135deg, #24111b, #4b1c31);
+}
+
+.edit-hint {
+    text-align: center;
+    color: #8e7b83;
+    font-size: 10px;
+    margin-top: 32px;
+}
+
+
+/* =========================================
+   7. CARTA
+========================================= */
+
+.letter-section {
+    background: #130a0f;
+}
+
+.letter {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 65px auto 0;
+    padding: clamp(28px, 6vw, 65px);
+
+    border: 1px solid #704052;
+
+    background: linear-gradient(
+        145deg,
+        #1c1018,
+        #160b12
+    );
+
+    box-shadow: 0 30px 90px #0005;
+    position: relative;
+}
+
+.letter:before,
+.letter:after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    border-color: #a65a73;
+    border-style: solid;
+}
+
+.letter:before {
+    top: 12px;
+    left: 12px;
+    border-width: 1px 0 0 1px;
+}
+
+.letter:after {
+    bottom: 12px;
+    right: 12px;
+    border-width: 0 1px 1px 0;
+}
+
+.letter-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #c78b9d;
+}
+
+.letter-top span {
+    font-size: 17px;
+}
+
+.letter h2 {
+    font-size: clamp(35px, 4.5vw, 55px);
+    margin: 50px 0 30px;
+}
+
+.letter p {
+    font-size: 12px;
+    line-height: 2;
+    color: #cbbbc1;
+    max-width: 570px;
+}
+
+.letter-sign {
+    margin-top: 30px !important;
+    color: #e7cbd4 !important;
+}
+
+.letter-sign strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.seal-btn {
+    background: transparent;
+    color: #d89bad;
+    border: 0;
+    border-bottom: 1px solid #88516a;
+    padding: 12px 0;
+    margin-top: 20px;
+}
+
+.seal-btn span {
+    margin-left: 10px;
+}
+
+.secret-message {
+    display: none;
+    text-align: center;
+    margin-top: 35px;
+    padding: 28px 15px;
+    background: #2a1020;
+    border: 1px solid #81405a;
+}
+
+.secret-message.show {
+    display: block;
+    animation: reveal 0.8s ease;
+}
+
+.big-heart {
+    font-size: 30px;
+    color: #c65e7e;
+}
+
+.secret-message p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 30px;
+    color: #f3dce4;
+    margin: 12px auto;
+}
+
+.secret-message small {
+    color: #c28b9c;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   8. MENSAJE FINAL
+========================================= */
+
+.ending {
+    width: 100%;
+    text-align: center;
+    min-height: 520px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 80px 7vw;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(110, 23, 55, 0.28),
+        transparent 60%
+    );
+}
+
+.end-heart {
+    font-size: 28px;
+    color: #c15c7a;
+    margin-bottom: 30px;
+    animation: pulse 1.7s infinite;
+}
+
+.ending h2 {
+    max-width: 900px;
+}
+
+.end-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 20px 0 35px;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.22);
+        text-shadow: 0 0 24px #bd4b70;
+    }
+}
+
+
+/* =========================================
+   9. PIE DE PÁGINA
+========================================= */
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 25px;
+    color: #816d75;
+    border-top: 1px solid var(--line);
+    font-size: 8px;
+}
+
+footer span {
+    color: #b65a78;
+    margin: 0 8px;
+}
+
+
+/* =========================================
+   10. TABLET Y CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+
+    .section {
+        padding: 95px 7vw;
+    }
+
+    .topbar {
+        height: 68px;
+        padding: 0 6vw;
+    }
+
+    .monogram {
+        font-size: 23px;
+    }
+
+    .top-note {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero {
+        min-height: 720px;
+        padding: 120px 6vw 100px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 10vw, 72px);
+        line-height: 1;
+        letter-spacing: -1px;
+    }
+
+    .pretitle {
+        font-size: 22px;
+        margin-top: 38px;
+    }
+
+    .hero-copy {
+        max-width: 420px;
+        font-size: 11px;
+    }
+
+    .hero-bottom {
+        bottom: 25px;
+        font-size: 7px;
+        gap: 10px;
+    }
+
+    .hero-bottom .line {
+        width: 30px;
+    }
+
+    .song-layout {
+        grid-template-columns: 1fr;
+        gap: 60px;
+        margin-top: 55px;
+    }
+
+    .record {
+        width: 250px;
+    }
+
+    .song-info {
+        text-align: center;
+    }
+
+    .song-note {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .player-frame {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .button-row {
+        justify-content: center;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .memory {
+        gap: 12px;
+    }
+
+    .memory-card {
+        min-width: 0;
+        padding: 22px 17px;
+    }
+
+    .memory-card p {
+        min-height: 0;
+    }
+
+    .memory-card h3 {
+        font-size: 26px;
+    }
+
+    .memory-photo {
+        height: 190px;
+    }
+
+    .center-heading {
+        margin: 55px auto;
+    }
+
+    .letter {
+        margin-top: 45px;
+    }
+
+    .letter h2 {
+        margin-top: 38px;
+    }
+}
+
+
+/* =========================================
+   11. CELULARES PEQUEÑOS
+========================================= */
+
+@media (max-width: 420px) {
+
+    .topbar {
+        padding: 0 5vw;
+    }
+
+    .top-note {
+        font-size: 7px;
+    }
+
+    .hero {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -1.5px;
+    }
+
+    .eyebrow {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+        gap: 8px;
+    }
+
+    .eyebrow span {
+        width: 18px;
+    }
+
+    .pretitle {
+        font-size: 20px;
+    }
+
+    .memory-date {
+        font-size: 32px;
+    }
+
+    .memory-date span {
+        font-size: 8px;
+    }
+
+    .memory {
+        gap: 9px;
+    }
+
+    .memory-card {
+        padding: 18px 14px;
+    }
+
+    .memory-card h3 {
+        font-size: 23px;
+    }
+
+    .letter {
+        padding: 35px 23px;
+    }
+
+    .letter-top {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .secret-message p {
+        font-size: 25px;
+    }
+}
+
+
+/* =========================================
+   12. ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *:before,
+    *:after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* SECCIÓN DEL VIDEO FINAL */
+.final-video {
+    width: 100%;
+    padding: 100px 20px;
+    text-align: center;
+    background: linear-gradient(
+        to bottom,
+        #10090d,
+        #1b0b13,
+        #10090d
+    );
+}
+
+.video-intro {
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.video-tag {
+    color: #c18a9d;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.video-intro h2 {
+    color: #f2e8e4;
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.video-intro p {
+    color: #b9a7ad;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.video-container {
+    width: min(900px, 100%);
+    margin: 0 auto;
+    padding: 10px;
+    background: rgba(101, 27, 53, 0.35);
+    border: 1px solid #651b35;
+    box-shadow: 0 0 35px rgba(101, 27, 53, 0.25);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    background: #000;
+}
+
+.video-dedication {
+    max-width: 650px;
+    margin: 40px auto 0;
+    color: #f2e8e4;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.8;
+}

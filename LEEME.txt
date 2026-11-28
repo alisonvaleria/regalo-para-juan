@@ -1,0 +1,49 @@
+# Regalo web para Juan
+
+## Archivos
+- `index.html`: contenido, textos, fechas, reproductor y enlaces.
+- `styles.css`: diseño visual y adaptación a celulares.
+- `script.js`: botones y revelación del mensaje secreto.
+
+## Personalización rápida
+1. Abre `index.html` en Visual Studio Code o cualquier editor.
+2. Busca `AGREGA AQUÍ UNA FOTO` para ubicar los espacios de las fotos.
+3. Para poner una foto, reemplaza el bloque `<div class="memory-photo ...">...</div>` por:
+   `<img class="memory-photo" src="fotos/primera-salida.jpg" alt="Nuestra primera salida">`
+4. Crea una carpeta llamada `fotos` y coloca allí las imágenes. Si haces esto, añade al final de `styles.css`:
+   `.memory-photo { width:100%; object-fit:cover; }`
+5. Cambia el texto de la carta si quieres que suene más a ti.
+
+## Probar
+Haz doble clic en `index.html` para abrirlo en tu navegador. Para probar Spotify necesitas internet.
+
+## Publicar gratis con GitHub Pages
+1. Crea una cuenta en https://github.com si no tienes una.
+2. Crea un repositorio nuevo, por ejemplo `regalo-para-juan`.
+3. Sube `index.html`, `styles.css`, `script.js` y la carpeta `fotos` si la usas.
+4. En el repositorio entra a **Settings → Pages**.
+5. En **Build and deployment**, selecciona **Deploy from a branch**.
+6. Elige la rama `main` y la carpeta `/ (root)`, y guarda.
+7. Espera a que GitHub Pages publique el sitio. La dirección será similar a:
+   `https://TU-USUARIO.github.io/regalo-para-juan/`
+8. Abre esa dirección desde tu celular y comprueba que todo funcione.
+
+## Crear el QR
+1. Copia la dirección pública final de tu página.
+2. En Canva crea un diseño de tarjeta de 10 × 15 cm (vertical).
+3. En **Aplicaciones → Código QR**, pega la dirección pública y genera el QR.
+4. Descárgala como PDF para impresión o PNG de alta calidad.
+5. Antes de imprimir, escanea el QR con otro celular y comprueba que abra la página.
+
+## Tarjeta Canva: propuesta de diseño
+- Tamaño: 10 × 15 cm, vertical, a doble cara si quieres.
+- Fondo: negro carbón `#10090D`.
+- Mancha/degradado vino tinto: `#651B35` y `#8D2948`.
+- Texto principal en Cormorant Garamond; textos pequeños en Montserrat.
+- Frente: `JUAN` pequeño arriba; al centro `Hay una canción que siempre me lleva a ti.`; abajo `Escanea. Ponte los audífonos. Y piensa en nosotros.`
+- Reverso: QR centrado con un marco fino vino tinto; debajo `Una pequeña parte de nosotros, guardada aquí. ♡`
+- Deja margen blanco alrededor del QR: no lo pegues a bordes ni lo cubras con adornos.
+- Imprime primero una prueba y escanéala antes de entregar.
+
+## Música y derechos
+El reproductor incrustado de Spotify y los enlaces dirigen a servicios oficiales. No se incluye ni se descarga el archivo de audio de la canción. Spotify puede requerir inicio de sesión o su aplicación.
